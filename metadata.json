@@ -1,0 +1,8 @@
+{
+  "name": "Legendary Batch 24",
+  "description": "A private digital social web app for batch students featuring a social feed, real-time messaging, and a digital memory archive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
