@@ -44,12 +44,12 @@ if (!fs.existsSync(DB_PATH)) {
       {
         id: "admin-id",
         name: "Super Admin",
-        email: "legendarybatch24@gmail.com",
+        email: "admin@l24.com",
         password: adminPassword,
         studentId: "AD-001",
         role: "superadmin",
         status: "approved",
-        avatar: "/img/reunion.jpg",
+        avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Admin",
         createdAt: new Date().toISOString()
       },
       {
@@ -153,29 +153,6 @@ async function startServer() {
   });
 
   app.use(express.json());
-
-  // Ensure superadmin exists with correct status
-  const db = getDB();
-  const adminIndex = db.users.findIndex((u: any) => u.email === "legendarybatch24@gmail.com");
-  if (adminIndex === -1) {
-    const adminPassword = bcrypt.hashSync("admin123", 10);
-    db.users.push({
-      id: "admin-id-" + Date.now(),
-      name: "Super Admin",
-      email: "legendarybatch24@gmail.com",
-      password: adminPassword,
-      studentId: "AD-001",
-      role: "superadmin",
-      status: "approved",
-      avatar: "/img/reunion.jpg",
-      createdAt: new Date().toISOString()
-    });
-    saveDB(db);
-  } else if (db.users[adminIndex].status !== "approved") {
-    db.users[adminIndex].status = "approved";
-    db.users[adminIndex].role = "superadmin";
-    saveDB(db);
-  }
 
   // Auth Middleware
   const authenticateToken = (req: any, res: any, next: any) => {

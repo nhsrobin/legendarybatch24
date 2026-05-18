@@ -57,7 +57,7 @@ export default function Login() {
             <div className="grid grid-cols-2 gap-4 text-[11px] font-bold text-gray-600">
               <div>
                 <p className="text-gray-400 uppercase text-[9px]">Admin</p>
-                <p>legendarybatch24@gmail.com</p>
+                <p>admin@l24.com</p>
                 <p>admin123</p>
               </div>
               <div>
